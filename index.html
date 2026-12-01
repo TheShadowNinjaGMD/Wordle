@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <title>Wordle</title>
+
+  <!-- Favicon (inline, no external file) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Crect x='12' y='14' width='11' height='36' rx='4' fill='%2334c759'/%3E%3Crect x='26.5' y='14' width='11' height='36' rx='4' fill='%23ffcc00'/%3E%3Crect x='41' y='14' width='11' height='36' rx='4' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Inline SVG icon sprite (Material Design icons) -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+    <symbol id="i-help_outline" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></symbol>
+    <symbol id="i-bar_chart" viewBox="0 0 24 24"><path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+    <symbol id="i-ios_share" viewBox="0 0 24 24"><path d="M16 5l-1.42 1.42-1.59-1.59V16h-1.98V4.83L9.42 6.42 8 5l4-4 4 4zm4 5v11c0 1.1-.9 2-2 2H6c-1.11 0-2-.9-2-2V10c0-1.11.89-2 2-2h3v2H6v11h12V10h-3V8h3c1.1 0 2 .89 2 2z"/></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1-.85.6V16h-4v-2.3l-.85-.6A4.997 4.997 0 0 1 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></symbol>
+    <symbol id="i-backspace" viewBox="0 0 24 24"><path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59z"/></symbol>
+  </svg>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header glass">
+      <div class="header-side">
+        <button class="icon-btn" id="newGameBtn" aria-label="New game" title="New game">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+        </button>
+        <button class="icon-btn" id="helpBtn" aria-label="How to play" title="How to play">
+          <svg class="icon" aria-hidden="true"><use href="#i-help_outline"/></svg>
+        </button>
+      </div>
+      <h1 class="title">WORDLE</h1>
+      <div class="header-side end">
+        <button class="icon-btn" id="hintBtn" aria-label="Hint" title="Hint">
+          <svg class="icon" aria-hidden="true"><use href="#i-lightbulb"/></svg>
+          <span class="badge" id="hintBadge">3</span>
+        </button>
+        <button class="icon-btn" id="statsBtn" aria-label="Statistics" title="Statistics">
+          <svg class="icon" aria-hidden="true"><use href="#i-bar_chart"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast area -->
+    <div class="toast-area" id="toastArea" role="status" aria-live="polite"></div>
+
+    <!-- Game board (6 rows x 5 tiles, built by logic.js) -->
+    <main class="board-wrap">
+      <div class="board" id="board" aria-label="Game board"></div>
+    </main>
+
+    <!-- On-screen keyboard (built by logic.js) -->
+    <section class="keyboard" id="keyboard" aria-label="Keyboard"></section>
+  </div>
+
+  <!-- Statistics modal -->
+  <div class="modal-backdrop" id="statsModal" aria-hidden="true">
+    <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+      <button class="icon-btn modal-close" data-close aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <h2 id="statsTitle">Statistics</h2>
+
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-num" id="statPlayed">0</div><div class="stat-label">Played</div></div>
+        <div class="stat"><div class="stat-num" id="statWinPct">0</div><div class="stat-label">Win %</div></div>
+        <div class="stat"><div class="stat-num" id="statStreak">0</div><div class="stat-label">Current Streak</div></div>
+        <div class="stat"><div class="stat-num" id="statMaxStreak">0</div><div class="stat-label">Max Streak</div></div>
+      </div>
+
+      <h3>Guess distribution</h3>
+      <div class="dist" id="dist"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="shareBtn" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-ios_share"/></svg> Share Result
+        </button>
+        <button class="btn btn-primary" id="playAgainBtn">
+          <svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg> Play Again
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to play modal -->
+  <div class="modal-backdrop" id="helpModal" aria-hidden="true">
+    <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <button class="icon-btn modal-close" data-close aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <h2 id="helpTitle">How to play</h2>
+      <p class="muted">Guess the word in 6 tries. Each guess must be a valid 5-letter word. After each guess, the tiles show how close you were.</p>
+
+      <div class="example">
+        <div class="ex-row">
+          <div class="tile ex" data-state="correct">W</div><div class="tile ex">E</div><div class="tile ex">A</div><div class="tile ex">R</div><div class="tile ex">Y</div>
+        </div>
+        <p><b>W</b> is in the word and in the correct spot.</p>
+      </div>
+      <div class="example">
+        <div class="ex-row">
+          <div class="tile ex">P</div><div class="tile ex" data-state="present">I</div><div class="tile ex">L</div><div class="tile ex">O</div><div class="tile ex">T</div>
+        </div>
+        <p><b>I</b> is in the word but in the wrong spot.</p>
+      </div>
+      <div class="example">
+        <div class="ex-row">
+          <div class="tile ex">V</div><div class="tile ex">A</div><div class="tile ex">G</div><div class="tile ex" data-state="absent">U</div><div class="tile ex">E</div>
+        </div>
+        <p><b>U</b> is not in the word in any spot.</p>
+      </div>
+      <p class="muted small">Letters can repeat. A repeated letter is only marked as many times as it appears in the answer. A new word is picked every time you start a new game, so you can play as much as you like.</p>
+      <p class="muted small"><b>Hints:</b> tap the lightbulb up to 3 times per round. The first two reveal where a letter goes (shown faintly in your current row); the third suggests a word that fits all your clues so far.</p>
+    </div>
+  </div>
+
+  <!-- Settings modal -->
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="icon-btn modal-close" data-close aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <h2 id="settingsTitle">Settings</h2>
+
+      <label class="setting">
+        <span><b>Hard mode</b><small>Revealed hints must be used in later guesses</small></span>
+        <input type="checkbox" role="switch" id="hardToggle" />
+        <i class="switch"></i>
+      </label>
+      <label class="setting">
+        <span><b>Dark theme</b><small>Easier on the eyes at night</small></span>
+        <input type="checkbox" role="switch" id="darkToggle" />
+        <i class="switch"></i>
+      </label>
+      <label class="setting">
+        <span><b>High contrast</b><small>Orange and blue instead of green and yellow</small></span>
+        <input type="checkbox" role="switch" id="contrastToggle" />
+        <i class="switch"></i>
+      </label>
+    </div>
+  </div>
+
+  <script src="logic.js" defer></script>
+</body>
+</html>
