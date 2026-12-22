@@ -1,0 +1,23 @@
+# Wordle
+
+> A Wordle-style 5-letter word guessing game with hints, hard mode, stats, share-to-clipboard and dark/high-contrast themes, playable unlimited times.
+
+Wordle is a free, open-source web app that runs in the browser by TheShadowNinjaGMD.
+
+## Links
+
+- [Source code](https://github.com/TheShadowNinjaGMD/Wordle): the repository, including the README and licence
+- [Live version](https://theshadowninjagmd.github.io/Wordle/): runs in the browser, no install
+- [More projects by TheShadowNinjaGMD](https://theshadowninjagmd.github.io/): portfolio of apps, games and tools
+
+## Features
+
+- Classic rules: Guess a five-letter word in six tries, with correct handling of repeated letters.
+- On-screen keyboard: Keys show the best result seen so far for each letter.
+- Endless play: A fresh random word each round from a built-in list of 738 words.
+- Hints: Up to three per round: two reveal a faint letter position, the third suggests a word that fits every clue.
+- Hard mode: Revealed hints must be used in later guesses.
+- Statistics: Games played, win rate, current and best streak, and a guess-distribution chart.
+- Share: Copies an emoji grid of your result (with hints used) to the clipboard.
+- Themes and accessibility: Dark mode (follows your system), high-contrast colours and reduced-motion support.
+- Helpful feedback: Rejects short or unknown words with a message; tiles flip, shake and bounce.
